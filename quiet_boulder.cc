@@ -55,3 +55,32 @@ void is_even() {
     bool even = (n % 2 == 0);
     (void)even;
 }
+
+void append_luhn_check_digit() {
+    std::string payload = "7992739871";
+    int sum = 0;
+    bool double_digit = true;
+    for (std::size_t i = payload.size(); i > 0; --i) {
+        int digit = payload[i - 1] - '0';
+        if (double_digit) {
+            digit *= 2;
+            if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        double_digit = !double_digit;
+    }
+    int check_digit = (10 - sum % 10) % 10;
+    payload += static_cast<char>('0' + check_digit);
+    int result = check_digit * 100 + static_cast<int>(payload.size());
+    (void)result;
+}
+
+void hamming_distance_binary_strings() {
+    std::string a = "1011101", b = "1001001";
+    std::size_t width = a.size() > b.size() ? a.size() : b.size();
+    a.insert(0, width - a.size(), '0');
+    b.insert(0, width - b.size(), '0');
+    int distance = 0;
+    for (std::size_t i = 0; i < width; ++i) distance += (a[i] != b[i]);
+    (void)distance;
+}

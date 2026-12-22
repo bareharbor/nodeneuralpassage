@@ -9,6 +9,8 @@ static void run_ops() {
     compute_pearson_correlation();
     test_circle_contains_circle();
     is_even();
+    append_luhn_check_digit();
+    hamming_distance_binary_strings();
 }
 
 int main() {
