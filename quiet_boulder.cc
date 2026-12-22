@@ -84,3 +84,33 @@ void hamming_distance_binary_strings() {
     for (std::size_t i = 0; i < width; ++i) distance += (a[i] != b[i]);
     (void)distance;
 }
+
+void sum_proper_divisors() {
+    int n = 220;
+    int aliquot = 1;
+    for (int d = 2; d * d <= n; ++d) {
+        if (n % d == 0) {
+            aliquot += d;
+            if (d != n / d && d != 1) aliquot += n / d;
+        }
+    }
+    (void)aliquot;
+}
+
+void raise_matrix_to_power() {
+    long long base[2][2] = {{1, 1}, {1, 0}};
+    long long acc[2][2] = {{1, 0}, {0, 1}};
+    int exponent = 20;
+    auto multiply = [](long long x[2][2], long long y[2][2]) {
+        long long t[2][2] = {{x[0][0] * y[0][0] + x[0][1] * y[1][0], x[0][0] * y[0][1] + x[0][1] * y[1][1]},
+                             {x[1][0] * y[0][0] + x[1][1] * y[1][0], x[1][0] * y[0][1] + x[1][1] * y[1][1]}};
+        for (int i = 0; i < 2; ++i) for (int j = 0; j < 2; ++j) x[i][j] = t[i][j];
+    };
+    while (exponent > 0) {
+        if (exponent & 1) multiply(acc, base);
+        multiply(base, base);
+        exponent >>= 1;
+    }
+    long long result = acc[0][1];
+    (void)result;
+}

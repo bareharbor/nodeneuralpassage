@@ -7,3 +7,5 @@ void test_circle_contains_circle();
 void is_even();
 void append_luhn_check_digit();
 void hamming_distance_binary_strings();
+void sum_proper_divisors();
+void raise_matrix_to_power();

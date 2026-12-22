@@ -11,6 +11,8 @@ static void run_ops() {
     is_even();
     append_luhn_check_digit();
     hamming_distance_binary_strings();
+    sum_proper_divisors();
+    raise_matrix_to_power();
 }
 
 int main() {
