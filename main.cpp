@@ -13,6 +13,8 @@ static void run_ops() {
     hamming_distance_binary_strings();
     sum_proper_divisors();
     raise_matrix_to_power();
+    simulate_washing_machine_cycle();
+    longest_common_prefix_list();
 }
 
 int main() {

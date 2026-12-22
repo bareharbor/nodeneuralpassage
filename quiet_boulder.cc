@@ -114,3 +114,36 @@ void raise_matrix_to_power() {
     long long result = acc[0][1];
     (void)result;
 }
+
+void simulate_washing_machine_cycle() {
+    std::vector<int> phase_lengths = {3, 6, 2, 4, 5};
+    int ticks = 27;
+    bool paused_at_lid = false;
+    std::string lid_events = "..........o..c..........";
+    int phase = 0, phase_progress = 0, completed_cycles = 0;
+    for (int t = 0; t < ticks; ++t) {
+        char lid = t < static_cast<int>(lid_events.size()) ? lid_events[t] : '.';
+        if (lid == 'o') paused_at_lid = true;
+        if (lid == 'c') paused_at_lid = false;
+        if (paused_at_lid) continue;
+        if (++phase_progress >= phase_lengths[phase]) {
+            phase_progress = 0;
+            phase = (phase + 1) % static_cast<int>(phase_lengths.size());
+            if (phase == 0) completed_cycles++;
+        }
+    }
+    int result = completed_cycles * 100 + phase * 10 + phase_progress;
+    (void)result;
+}
+
+void longest_common_prefix_list() {
+    std::vector<std::string> words = {"flower", "flow", "flight", "florida"};
+    std::string prefix = words.empty() ? "" : words[0];
+    for (std::size_t w = 1; w < words.size(); ++w) {
+        std::size_t k = 0;
+        while (k < prefix.size() && k < words[w].size() && prefix[k] == words[w][k]) ++k;
+        prefix.resize(k);
+        if (prefix.empty()) break;
+    }
+    (void)prefix;
+}
