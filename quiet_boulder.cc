@@ -1,0 +1,57 @@
+#include "quiet_boulder.hh"
+
+void encode_leb128_unsigned() {
+    unsigned int value = 624485u;
+    std::vector<unsigned int> bytes;
+    do {
+        unsigned int byte = value & 0x7Fu;
+        value >>= 7;
+        if (value != 0u) byte |= 0x80u;
+        bytes.push_back(byte);
+    } while (value != 0u);
+    unsigned int checksum = 0u;
+    for (std::size_t i = 0; i < bytes.size(); ++i) checksum += bytes[i] * static_cast<unsigned int>(i + 1);
+    unsigned int result = checksum + static_cast<unsigned int>(bytes.size()) * 1000u;
+    (void)result;
+}
+
+void compute_pearson_correlation() {
+    std::vector<double> x = {1, 2, 3, 4, 5, 6, 7};
+    std::vector<double> y = {2.1, 3.9, 6.2, 7.8, 10.1, 12.3, 13.8};
+    double mx = 0.0, my = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) { mx += x[i]; my += y[i]; }
+    mx /= static_cast<double>(x.size());
+    my /= static_cast<double>(y.size());
+    double sxy = 0.0, sxx = 0.0, syy = 0.0;
+    for (std::size_t i = 0; i < x.size(); ++i) {
+        sxy += (x[i] - mx) * (y[i] - my);
+        sxx += (x[i] - mx) * (x[i] - mx);
+        syy += (y[i] - my) * (y[i] - my);
+    }
+    double denom = sxx * syy;
+    for (int i = 0; i < 30 && denom > 0.0; ++i) denom = 0.5 * (denom + sxx * syy / denom);
+    double r = denom > 0.0 ? sxy / denom : 0.0;
+    (void)r;
+}
+
+void test_circle_contains_circle() {
+    long long outer[3] = {0, 0, 10};
+    long long inners[3][3] = {{1, 1, 3}, {8, 0, 3}, {0, 0, 10}};
+    int contained = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long dx = inners[i][0] - outer[0];
+        long long dy = inners[i][1] - outer[1];
+        long long gap = outer[2] - inners[i][2];
+        if (gap >= 0 && dx * dx + dy * dy <= gap * gap) {
+            ++contained;
+        }
+    }
+    int result = contained;
+    (void)result;
+}
+
+void is_even() {
+    int n = 256;
+    bool even = (n % 2 == 0);
+    (void)even;
+}

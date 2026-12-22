@@ -1,0 +1,19 @@
+#include "quiet_boulder.hh"
+
+extern "C" int swift_crescent();
+extern "C" void silver_prism();
+extern "C" void vivid_maple();
+
+static void run_ops() {
+    encode_leb128_unsigned();
+    compute_pearson_correlation();
+    test_circle_contains_circle();
+    is_even();
+}
+
+int main() {
+    run_ops();
+    silver_prism();
+    vivid_maple();
+    return swift_crescent();
+}
