@@ -5,14 +5,12 @@ extern "C" void silver_prism();
 extern "C" void vivid_maple();
 
 static void run_ops() {
-    encode_leb128_unsigned();
     compute_pearson_correlation();
     test_circle_contains_circle();
     is_even();
     append_luhn_check_digit();
     hamming_distance_binary_strings();
     sum_proper_divisors();
-    raise_matrix_to_power();
     simulate_washing_machine_cycle();
     longest_common_prefix_list();
     compute_population_variance();
