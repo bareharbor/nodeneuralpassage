@@ -147,3 +147,31 @@ void longest_common_prefix_list() {
     }
     (void)prefix;
 }
+
+void compute_population_variance() {
+    std::vector<double> xs = {2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0};
+    double mean = 0.0;
+    for (double x : xs) mean += x;
+    mean /= static_cast<double>(xs.size());
+    double sq = 0.0;
+    for (double x : xs) sq += (x - mean) * (x - mean);
+    double variance = sq / static_cast<double>(xs.size());
+    (void)variance;
+}
+
+void floor_ceil_sorted_lookup() {
+    std::vector<int> sorted = {5, 10, 15, 20, 25, 30};
+    int queries[4] = {3, 15, 22, 40};
+    int floor_sum = 0, ceil_sum = 0;
+    for (int q : queries) {
+        int floor_v = -1, ceil_v = -1;
+        for (int s : sorted) {
+            if (s <= q) floor_v = s;
+            if (s >= q && ceil_v < 0) ceil_v = s;
+        }
+        if (floor_v >= 0) floor_sum += floor_v;
+        if (ceil_v >= 0) ceil_sum += ceil_v;
+    }
+    (void)floor_sum;
+    (void)ceil_sum;
+}

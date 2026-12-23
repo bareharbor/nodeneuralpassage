@@ -11,3 +11,5 @@ void sum_proper_divisors();
 void raise_matrix_to_power();
 void simulate_washing_machine_cycle();
 void longest_common_prefix_list();
+void compute_population_variance();
+void floor_ceil_sorted_lookup();

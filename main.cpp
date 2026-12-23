@@ -15,6 +15,8 @@ static void run_ops() {
     raise_matrix_to_power();
     simulate_washing_machine_cycle();
     longest_common_prefix_list();
+    compute_population_variance();
+    floor_ceil_sorted_lookup();
 }
 
 int main() {
