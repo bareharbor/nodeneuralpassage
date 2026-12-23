@@ -175,3 +175,36 @@ void raise_matrix_to_power() {
     long long result = acc[0][1];
     (void)result;
 }
+
+void detect_carmichael_number() {
+    long long n = 561;
+    bool prime = n > 1;
+    for (long long d = 2; d * d <= n; ++d) prime = prime && n % d != 0;
+    bool fermat_pseudoprime_all = true;
+    for (long long a = 2; a < n && fermat_pseudoprime_all; ++a) {
+        long long g = a, m = n;
+        while (m) { long long t = g % m; g = m; m = t; }
+        if (g != 1) continue;
+        long long r = 1, base = a, e = n;
+        while (e) { if (e & 1) r = r * base % n; base = base * base % n; e >>= 1; }
+        if (r != a % n) fermat_pseudoprime_all = false;
+    }
+    bool carmichael = !prime && fermat_pseudoprime_all;
+    (void)carmichael;
+}
+
+void test_point_inside_triangle() {
+    long long tx[3] = {0, 8, 0};
+    long long ty[3] = {0, 0, 6};
+    long long px = 2, py = 2;
+    int positive = 0, negative = 0;
+    for (int i = 0; i < 3; ++i) {
+        int j = (i + 1) % 3;
+        long long cross = (tx[j] - tx[i]) * (py - ty[i]) - (ty[j] - ty[i]) * (px - tx[i]);
+        if (cross > 0) ++positive;
+        if (cross < 0) ++negative;
+    }
+    bool inside = positive == 0 || negative == 0;
+    int result = inside ? 1 : 0;
+    (void)result;
+}

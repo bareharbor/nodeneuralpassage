@@ -17,6 +17,8 @@ static void run_ops() {
     floor_ceil_sorted_lookup();
     encode_leb128_unsigned();
     raise_matrix_to_power();
+    detect_carmichael_number();
+    test_point_inside_triangle();
 }
 
 int main() {
