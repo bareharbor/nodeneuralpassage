@@ -208,3 +208,31 @@ void test_point_inside_triangle() {
     int result = inside ? 1 : 0;
     (void)result;
 }
+
+void reshape_matrix_dimensions() {
+    std::vector<std::vector<int>> m = {{1, 2}, {3, 4}, {5, 6}};
+    const int new_rows = 2, new_cols = 3;
+    std::vector<int> flat;
+    for (const auto& row : m) for (int v : row) flat.push_back(v);
+    std::vector<std::vector<int>> reshaped(new_rows, std::vector<int>(new_cols, 0));
+    if (static_cast<int>(flat.size()) == new_rows * new_cols)
+        for (std::size_t i = 0; i < flat.size(); ++i) reshaped[i / new_cols][i % new_cols] = flat[i];
+    int result = 0;
+    for (int c = 0; c < new_cols; ++c) result = result * 10 + reshaped[1][c];
+    (void)result;
+}
+
+void pancake_prefix_max_index() {
+    std::vector<int> cakes = {2, 7, 5, 9, 1, 8, 3};
+    std::vector<int> prefix_max_positions;
+    for (std::size_t len = 1; len <= cakes.size(); ++len) {
+        std::size_t best = 0;
+        for (std::size_t i = 1; i < len; ++i)
+            if (cakes[i] > cakes[best]) best = i;
+        prefix_max_positions.push_back(static_cast<int>(best));
+    }
+    int position_changes = 0;
+    for (std::size_t i = 1; i < prefix_max_positions.size(); ++i)
+        if (prefix_max_positions[i] != prefix_max_positions[i - 1]) ++position_changes;
+    (void)position_changes;
+}
