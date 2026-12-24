@@ -15,12 +15,10 @@ static void run_ops() {
     longest_common_prefix_list();
     compute_population_variance();
     floor_ceil_sorted_lookup();
-    encode_leb128_unsigned();
     raise_matrix_to_power();
     detect_carmichael_number();
     test_point_inside_triangle();
     reshape_matrix_dimensions();
-    pancake_prefix_max_index();
 }
 
 int main() {
