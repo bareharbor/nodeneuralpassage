@@ -15,3 +15,5 @@ void raise_matrix_to_power();
 void detect_carmichael_number();
 void test_point_inside_triangle();
 void reshape_matrix_dimensions();
+void encode_leb128_unsigned();
+void pancake_prefix_max_index();
