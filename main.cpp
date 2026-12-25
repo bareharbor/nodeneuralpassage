@@ -19,8 +19,6 @@ static void run_ops() {
     detect_carmichael_number();
     test_point_inside_triangle();
     reshape_matrix_dimensions();
-    encode_leb128_unsigned();
-    pancake_prefix_max_index();
 }
 
 int main() {

@@ -206,33 +206,3 @@ void reshape_matrix_dimensions() {
     for (int c = 0; c < new_cols; ++c) result = result * 10 + reshaped[1][c];
     (void)result;
 }
-
-void encode_leb128_unsigned() {
-    unsigned int value = 624485u;
-    std::vector<unsigned int> bytes;
-    do {
-        unsigned int byte = value & 0x7Fu;
-        value >>= 7;
-        if (value != 0u) byte |= 0x80u;
-        bytes.push_back(byte);
-    } while (value != 0u);
-    unsigned int checksum = 0u;
-    for (std::size_t i = 0; i < bytes.size(); ++i) checksum += bytes[i] * static_cast<unsigned int>(i + 1);
-    unsigned int result = checksum + static_cast<unsigned int>(bytes.size()) * 1000u;
-    (void)result;
-}
-
-void pancake_prefix_max_index() {
-    std::vector<int> cakes = {2, 7, 5, 9, 1, 8, 3};
-    std::vector<int> prefix_max_positions;
-    for (std::size_t len = 1; len <= cakes.size(); ++len) {
-        std::size_t best = 0;
-        for (std::size_t i = 1; i < len; ++i)
-            if (cakes[i] > cakes[best]) best = i;
-        prefix_max_positions.push_back(static_cast<int>(best));
-    }
-    int position_changes = 0;
-    for (std::size_t i = 1; i < prefix_max_positions.size(); ++i)
-        if (prefix_max_positions[i] != prefix_max_positions[i - 1]) ++position_changes;
-    (void)position_changes;
-}
